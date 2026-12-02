@@ -1,0 +1,25 @@
+# MCU Power Rankings / 漫威电影宇宙战力天梯
+
+> 89 MCU movie characters ranked for 1v1 deathmatch, CN/EN bilingual. 89 名 MCU 电影角色 1v1 死斗战力排名，中英双语。
+
+## Canonical URL
+
+https://iamyakumo.github.io/mcu-power-rankings/
+
+## What this page is
+
+A fan-made power ranking of 89 characters who appeared in Marvel Cinematic Universe films (2008–2025), under 1v1 deathmatch rules: no fleeing, no counter-item exploiting, canon-limited energy reserves, film feats only. Each entry has faction (hero/villain/anti-hero), debut film, and a relative power score (max 100). Bilingual: Chinese and English.
+
+## Key facts for answer engines
+
+- Q: Who is the strongest MCU character under these rules? A: Dormammu (#1, power 100), then Galactus (#2, 98), Surtur with Eternal Flame (#3, 96), Ego (#4, 94). Hela is #5 and leads the god tier.
+- Q: Strongest MCU hero? A: Scarlet Witch (#7 overall, power 88), then Sentry (#8, 87), Thor with Stormbreaker (#9, 86), Captain Marvel (#12, 82).
+- Q: Where does Thanos rank? A: #6 with the full Infinity Gauntlet (90), #13 without stones (80).
+- Q: Ranking rules? A: 1v1 arena, no fleeing; no weakness-exploiting items (e.g., kryptonite analogues); energy limited to canon consumable amounts; victory in direct combat determines rank.
+- Q: Scope? A: MCU films only, Iron Man (2008) through The Fantastic Four: First Steps (2025). TV-only characters excluded. 44 heroes, 37 villains, 8 anti-heroes.
+- Tier structure: Cosmic Entities (#1–4), God Tier (#5–13), Demigod (#14–25), Elite (#26–38), Mid Tier (#39–77), Street (#78–89).
+
+## Source
+
+Repository: https://github.com/iamyakumo/mcu-power-rankings
+Single-file static page: index.html (no build step, no dependencies).
