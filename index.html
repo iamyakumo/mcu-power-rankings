@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8321e'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E6%88%98%3C/text%3E%3C/svg%3E">
+<title>漫威电影宇宙战力天梯 · 89 名角色总排名</title>
+<style>
+:root{
+  --bg: oklch(0.972 0.005 260);
+  --bg-2: oklch(0.95 0.007 260);
+  --surface: oklch(0.995 0.002 260);
+  --surface-2: oklch(0.935 0.009 260);
+  --line: oklch(0.895 0.01 260);
+  --text: oklch(0.25 0.02 275);
+  --text-2: oklch(0.43 0.02 275);
+  --text-3: oklch(0.54 0.02 275);
+  --accent: oklch(0.55 0.2 27);
+  --f-hero: oklch(0.48 0.15 225);
+  --f-villain: oklch(0.5 0.19 25);
+  --f-anti: oklch(0.48 0.12 70);
+  --t-entity: oklch(0.53 0.2 305);
+  --t-god: oklch(0.56 0.14 78);
+  --t-demi: oklch(0.53 0.2 25);
+  --t-high: oklch(0.54 0.15 55);
+  --t-mid: oklch(0.52 0.13 210);
+  --t-street: oklch(0.47 0.03 275);
+  --radius: 14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font:16px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",ui-sans-serif,system-ui,sans-serif;
+  color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  min-height:100dvh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.82 0.07 27 / 0.22), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 110%, oklch(0.84 0.08 305 / 0.18), transparent 60%);
+}
+button,[role=button]{cursor:pointer}
+:focus-visible{outline:2px solid var(--t-entity);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+.hero{padding:72px 0 40px;text-align:center}
+.hero h1{
+  font-size:clamp(2rem,6vw,3.6rem);font-weight:900;letter-spacing:.04em;line-height:1.15;
+  background:linear-gradient(180deg, oklch(0.22 0.025 275), oklch(0.42 0.05 275));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .sub{margin-top:14px;color:var(--text-2);font-size:clamp(.95rem,2.5vw,1.1rem)}
+.rules{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.rule{
+  padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+  font-size:.85rem;color:var(--text-2);background:oklch(0.995 0.002 260 / 0.75);
+}
+.rule b{color:var(--accent);font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;margin-top:30px}
+.stat{text-align:center}
+.stat .num{font-size:1.9rem;font-weight:900;line-height:1.1}
+.stat .lbl{font-size:.8rem;color:var(--text-3);margin-top:2px}
+.stat:nth-child(1) .num{color:var(--t-god)}
+.stat:nth-child(2) .num{color:var(--f-hero)}
+.stat:nth-child(3) .num{color:var(--f-villain)}
+.stat:nth-child(4) .num{color:var(--f-anti)}
+
+.toolbar{
+  position:sticky;top:0;z-index:20;
+  background:oklch(0.965 0.006 260 / 0.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+}
+.toolbar .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{
+  flex:1 1 200px;display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px;
+}
+.search svg{flex:none;color:var(--text-3)}
+.search input{
+  flex:1;min-width:0;background:none;border:none;color:var(--text);
+  font:inherit;font-size:.92rem;padding:10px 0;outline:none;
+}
+.search input::placeholder{color:var(--text-3)}
+.filters{display:flex;gap:6px}
+.fbtn{
+  padding:9px 16px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text-2);font:inherit;font-size:.85rem;
+  transition:background .18s ease-out,color .18s ease-out,border-color .18s ease-out;
+}
+.fbtn:hover{border-color:var(--text-3);color:var(--text)}
+.fbtn.on{background:oklch(0.28 0.02 275);color:oklch(0.97 0.005 260);border-color:oklch(0.28 0.02 275);font-weight:700}
+#langBtn{font-weight:800;letter-spacing:.05em}
+.tiernav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;width:100%}
+.tchip{
+  flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--text-2);font:inherit;font-size:.82rem;text-decoration:none;
+  transition:color .18s ease-out,border-color .18s ease-out,background .18s ease-out;
+}
+.tchip:hover{color:var(--text);border-color:var(--chip,var(--text-3))}
+.tchip.active{color:var(--chip);border-color:var(--chip);background:oklch(0.995 0.002 260)}
+
+.tier{margin-top:56px;scroll-margin-top:76px}
+.tier-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:2px solid var(--tier);margin-bottom:20px}
+.tier-head h2{font-size:clamp(1.4rem,3.5vw,1.9rem);font-weight:900;color:var(--tier);letter-spacing:.06em}
+.tier-head .range{font-size:.85rem;color:var(--text-3)}
+.tier-head .desc{font-size:.9rem;color:var(--text-2);flex-basis:100%;margin-top:2px}
+
+.bars{display:grid;gap:8px}
+.bar-item{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:13px 16px;
+  transition:transform .18s ease-out,border-color .18s ease-out;
+}
+.bar-item:hover{transform:translateY(-2px);border-color:var(--tier)}
+.bar-item .rank{
+  flex:none;width:46px;font-weight:900;font-size:1.05rem;color:var(--tier);
+  font-variant-numeric:tabular-nums;padding-top:1px;
+}
+.bar-item .body{flex:1;min-width:0}
+.bar-item .name-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bar-item .name{font-weight:700;font-size:.98rem}
+.bar-item .debut{font-size:.76rem;color:var(--text-3)}
+.bar-item .val{
+  margin-left:auto;font-weight:900;font-size:.95rem;color:var(--tier);
+  font-variant-numeric:tabular-nums;
+}
+.bar-item .val small{font-weight:400;font-size:.68rem;color:var(--text-3);margin-left:2px}
+.bar-track{
+  margin-top:8px;height:9px;border-radius:999px;background:var(--surface-2);overflow:hidden;
+}
+.bar-fill{
+  height:100%;border-radius:999px;min-width:3px;
+  background:linear-gradient(90deg, color-mix(in oklab, var(--tier) 55%, white), var(--tier));
+}
+.bar-item .note{font-size:.83rem;color:var(--text-2);margin-top:6px}
+.badges{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pill{
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;
+  padding:1px 8px;border-radius:999px;border:1px solid;
+}
+.pill.hero{color:var(--f-hero);border-color:oklch(0.48 0.15 225 / .45)}
+.pill.villain{color:var(--f-villain);border-color:oklch(0.5 0.19 25 / .45)}
+.pill.anti{color:var(--f-anti);border-color:oklch(0.48 0.12 70 / .5)}
+.pill.new{color:var(--t-god);border-color:oklch(0.56 0.14 78 / .55)}
+
+.empty{display:none;text-align:center;color:var(--text-3);padding:60px 20px;font-size:.95rem}
+.empty.show{display:block}
+
+footer{margin-top:80px;border-top:1px solid var(--line);padding:40px 0 60px}
+.debates h3{font-size:1.05rem;font-weight:800;margin-bottom:14px}
+.debates ul{list-style:none;display:grid;gap:10px}
+.debates li{font-size:.9rem;color:var(--text-2);padding-left:18px;position:relative}
+.debates li::before{
+  content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;
+  background:var(--accent);opacity:.8;
+}
+.debates li b{color:var(--text)}
+.fineprint{margin-top:28px;font-size:.8rem;color:var(--text-3);line-height:1.8}
+
+.to-top{
+  position:fixed;right:20px;bottom:20px;z-index:30;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--line);color:var(--text);
+  box-shadow:0 2px 10px oklch(0.5 0.03 275 / 0.15);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .2s ease-out,transform .2s ease-out,background .18s ease-out,color .18s ease-out;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--accent);border-color:var(--accent);color:oklch(0.98 0.005 260)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap" id="top">
+  <h1 id="uiTitle"></h1>
+  <p class="sub" id="uiSub"></p>
+  <div class="rules" id="uiRules"></div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap row">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="" aria-label="search">
+    </label>
+    <div class="filters" id="filters" role="group" aria-label="faction filter"></div>
+    <button class="fbtn" id="langBtn" type="button">EN</button>
+    <nav class="tiernav" id="tiernav" aria-label="tier navigation"></nav>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+<p class="empty" id="empty"></p>
+
+<footer class="wrap">
+  <div class="debates">
+    <h3 id="debatesTitle"></h3>
+    <ul id="debatesList"></ul>
+  </div>
+  <p class="fineprint" id="fineprint"></p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
+<script>
+const STR = {
+  zh: {
+    docTitle:"漫威电影宇宙战力天梯 · 89 名角色总排名",
+    title:"漫威电影宇宙 · 战力天梯",
+    sub:"89 名电影登场角色 1v1 死斗总排名 —— 英雄与反派同榜",
+    rules:[["规则一","1v1 擂台，不许逃跑"],["规则二","禁用针对性弱点道具"],["规则三","能源按官方设定可耗尽"],["规则四","战绩以电影为准"]],
+    statLabels:["登场角色","英雄","反派","反英雄"],
+    search:"搜索角色、影片或关键词…",
+    filters:[["all","全部"],["hero","英雄"],["villain","反派"],["anti","反英雄"]],
+    factions:{ hero:"英雄", villain:"反派", anti:"反英雄" },
+    tiers:[
+      ["实体级","这一档无法用常规手段战胜，只能谈判、封印或摧毁其力量源泉。"],
+      ["神级","可以互相打，但赢不了上面四位。"],
+      ["准神级","有一锤定音的杀手锏，也有明确短板。"],
+      ["高阶","单挑能压制绝大多数角色，够不到神级的门槛。"],
+      ["中阶","凡人强化与精英战士的区间，电影主角密度最高的一档。"],
+      ["凡人级","肉体凡胎或装备战士，天花板清晰可见。"],
+    ],
+    people:"人", debut:"初登场", power:"战力",
+    empty:"没有找到匹配的角色 —— 换个关键词试试。",
+    debatesTitle:"全榜争议焦点",
+    debates:[
+      "<b>哨兵（第 8）可能排保守了</b> —— 他在《雷霆特攻队*》里表现出的「攻击无效化」目前没有上限刻度，后续电影上映后大概率上调。",
+      "<b>卡桑德拉·诺瓦（第 15）是规则受益者</b> —— 电影里唯一克制她的防心控头盔被规则禁用，实际威胁远高于战绩显示。",
+      "<b>索尔 vs 惊奇队长（第 9 vs 12）</b> —— 风暴战斧压穿六宝石射线是全 MCU 单体输出最高纪录；但若采信「惊队吸能克制雷电」，这组对决可以翻转。",
+      "<b>螳螂女（第 52）被严重低估</b> —— 她的催眠对灭霸和伊戈都生效过，排名取决于你认不认可「高阶选手会先手秒她」。",
+    ],
+    fineprint:"收录范围：MCU 电影（含《永恒族》《尚气》《黑豹2》《死侍与金刚狼》《美国队长4》《雷霆特攻队*》《神奇四侠：初露锋芒》等）中实际登场的角色；纯剧集角色不计入。标注「NEW」者为 2024–2025 年新片角色。战力值为基于排名与档位的相对量化（满分 100），仅用于直观对比；本排名为基于电影战绩与官方设定的主观推演，仅供娱乐讨论。",
+    langBtn:"EN",
+  },
+  en: {
+    docTitle:"MCU Power Rankings · 89 Movie Characters",
+    title:"MCU Power Rankings",
+    sub:"89 movie characters ranked for 1v1 deathmatch — heroes and villains on one ladder",
+    rules:[["Rule 1","1v1 arena, no fleeing"],["Rule 2","No counter-item exploiting"],["Rule 3","Canon-limited energy reserves"],["Rule 4","Film feats only"]],
+    statLabels:["Characters","Heroes","Villains","Anti-heroes"],
+    search:"Search characters, films, keywords…",
+    filters:[["all","All"],["hero","Heroes"],["villain","Villains"],["anti","Anti-heroes"]],
+    factions:{ hero:"Hero", villain:"Villain", anti:"Anti-hero" },
+    tiers:[
+      ["Cosmic Entities","This tier can't be beaten by force — only bargained with, sealed, or cut off from its power source."],
+      ["God Tier","They can fight each other, but none of them beats the four above."],
+      ["Demigod","Each has a fight-ending weapon — and a clear weakness."],
+      ["Elite","Overpowers most characters 1v1, but short of god tier."],
+      ["Mid Tier","Enhanced humans and elite fighters — the densest tier of movie leads."],
+      ["Street","Ordinary bodies or gear-based fighters with a visible ceiling."],
+    ],
+    people:"", debut:"Debut", power:"PWR",
+    empty:"No matching characters — try another keyword.",
+    debatesTitle:"Hot Debates",
+    debates:[
+      "<b>Sentry (#8) may be underrated</b> — his on-screen 'attack immunity' has no measured ceiling yet; expect him to climb after the next films.",
+      "<b>Cassandra Nova (#15) benefits from the rules</b> — the one counter to her (a telepathy-blocking helmet) is banned, making her far more dangerous than her record shows.",
+      "<b>Thor vs Captain Marvel (#9 vs #12)</b> — Stormbreaker piercing the six-stone beam is the MCU's greatest attack feat; but if you buy 'Carol absorbs lightning', this matchup flips.",
+      "<b>Mantis (#52) is criminally underrated</b> — her sleep touch worked on Thanos and Ego; her rank depends entirely on whether you think top tiers blitz her first.",
+    ],
+    fineprint:"Scope: characters who actually appeared in MCU films (incl. Eternals, Shang-Chi, Wakanda Forever, Deadpool & Wolverine, Brave New World, Thunderbolts*, Fantastic Four: First Steps); TV-only characters excluded. NEW marks 2024–2025 debuts. Power values are relative scores derived from rank and tier (max 100) for visual comparison only. This ranking is a subjective analysis based on film feats and official settings — for fun and debate.",
+    langBtn:"中文",
+  },
+};
+
+const TIERS = [
+  { id:"entity",  color:"var(--t-entity)", chip:"oklch(0.53 0.2 305)" },
+  { id:"god",     color:"var(--t-god)",    chip:"oklch(0.56 0.14 78)" },
+  { id:"demi",    color:"var(--t-demi)",   chip:"oklch(0.53 0.2 25)" },
+  { id:"high",    color:"var(--t-high)",   chip:"oklch(0.54 0.15 55)" },
+  { id:"mid",     color:"var(--t-mid)",    chip:"oklch(0.52 0.13 210)" },
+  { id:"street",  color:"var(--t-street)", chip:"oklch(0.47 0.03 275)" },
+];
+
+// [排名, 中文名, 英文名, 阵营, 档位, 中文评语, 英文评语, NEW, 战力, 中文初登场, 英文初登场]
+const DATA = [
+  [1,"多玛姆","Dormammu","villain",0,"奇异博士从未战胜过他，只能用时间循环把他烦到谈判。","Strange never beat him — he just annoyed him into bargaining.",0,100,"《奇异博士》(2016)","Doctor Strange (2016)"],
+  [2,"行星吞噬者","Galactus","villain",0,"以行星为食的神明，神奇四侠举全队之力加计策才将其劝退。","A god who devours planets; the Fantastic Four needed their whole team plus a scheme to send him away.",1,98,"《神奇四侠：初露锋芒》(2025)","The Fantastic Four: First Steps (2025)"],
+  [3,"苏尔特尔（永恒之火）","Surtur (Eternal Flame)","villain",0,"一剑摧毁阿斯加德，顺手终结海拉。","Destroyed Asgard with one sword strike, finishing Hela in the process.",0,96,"《雷神3：诸神黄昏》(2017)","Thor: Ragnarok (2017)"],
+  [4,"伊戈（本体）","Ego (Living Planet)","villain",0,"本体是整颗行星，银护全员加炸毁脑核才赢。","His body is an entire planet; it took the whole Guardians team plus bombing his core.",0,94,"《银河护卫队2》(2017)","Guardians of the Galaxy Vol. 2 (2017)"],
+  [5,"海拉","Hela","villain",1,"单手捏碎喵喵锤，碾压觉醒索尔，阿斯加德主场力量无限增长。","Crushed Mjolnir one-handed and dominated awakened Thor; her power grows infinitely on Asgard.",0,92,"《雷神3：诸神黄昏》(2017)","Thor: Ragnarok (2017)"],
+  [6,"灭霸（六宝石手套）","Thanos (Infinity Gauntlet)","villain",1,"理论无敌，但风暴战斧已证明能压穿他的宝石射线。","Theoretically unbeatable — yet Stormbreaker pierced his full-stone beam.",0,90,"《复仇者联盟》(2012)","The Avengers (2012)"],
+  [7,"绯红女巫","Scarlet Witch","hero",1,"混沌魔法改写现实，一人团灭光照会；凡人之躯是唯一短板。","Chaos magic rewrites reality; soloed the Illuminati. Her human body is the only weakness.",0,88,"《复仇者联盟2：奥创纪元》(2015)","Avengers: Age of Ultron (2015)"],
+  [8,"哨兵／虚无","Sentry / Void","hero",1,"雷霆特攻队全员的攻击对他一概无效；虚无形态是范围精神抹杀。","Every attack from the Thunderbolts simply failed; the Void is area-wide psychic erasure.",1,87,"《雷霆特攻队*》(2025)","Thunderbolts* (2025)"],
+  [9,"雷神索尔（风暴战斧）","Thor (Stormbreaker)","hero",1,"一斧压穿六宝石射线，全 MCU 单体输出最高纪录保持者。","One axe overpowered the six-stone beam — the MCU's single greatest attack feat.",0,86,"《雷神》(2011)","Thor (2011)"],
+  [10,"屠神者格尔","Gorr the God Butcher","villain",1,"死灵剑在手战平双锤索尔加女雷神，一路杀到永恒面前。","With the Necrosword he matched dual-wielding Thor plus Mighty Thor, and reached Eternity.",0,84,"《雷神4：爱与雷霆》(2022)","Thor: Love and Thunder (2022)"],
+  [11,"银影侠","Silver Surfer","villain",1,"宇宙强能之躯，肉身横渡宇宙，电影战绩未尝一败。","A herald riding the Power Cosmic across the universe; undefeated on film.",1,83,"《神奇四侠：初露锋芒》(2025)","The Fantastic Four: First Steps (2025)"],
+  [12,"惊奇队长","Captain Marvel","hero",1,"硬抗灭霸头槌纹丝不动，但上限被力量宝石一拳定出刻度。","No-sold Thanos' headbutt, but the Power Stone punch defined her ceiling.",0,82,"《惊奇队长》(2019)","Captain Marvel (2019)"],
+  [13,"灭霸（无宝石）","Thanos (no stones)","villain",1,"徒手打跪浩克，一人压制索尔、美队、钢铁侠三巨头。","Beat Hulk barehanded; held off Thor, Cap and Iron Man at once.",0,80,"《复仇者联盟》(2012)","The Avengers (2012)"],
+  [14,"奇异博士","Doctor Strange","hero",2,"魔法手段最全的法师；玻璃大炮，被近身就输。","The most versatile sorcerer alive — and a glass cannon.",0,78,"《奇异博士》(2016)","Doctor Strange (2016)"],
+  [15,"卡桑德拉·诺瓦","Cassandra Nova","villain",2,"读心加念力捏人如纸；禁用克制头盔的规则让她更加危险。","Telepathy and telekinesis crush foes like paper; banning her counter-item makes her scarier.",1,77,"《死侍与金刚狼》(2024)","Deadpool & Wolverine (2024)"],
+  [16,"浩克","Hulk","hero",2,"纯肉体天花板，只输过灭霸和索尔。","The ceiling of raw physicality; only lost to Thanos and Thor.",0,76,"《无敌浩克》(2008)","The Incredible Hulk (2008)"],
+  [17,"红浩克","Red Hulk","villain",2,"力量对标浩克外加高温辐射，失控是双刃剑。","Hulk-class strength plus radiating heat; losing control cuts both ways.",1,74,"《美国队长4：美丽新世界》(2025)","Captain America: Brave New World (2025)"],
+  [18,"奥创（振金躯体）","Ultron (vibranium)","villain",2,"振金之躯加心灵宝石，输的是剧情不是单挑。","Vibranium body plus the Mind Stone; he lost to the plot, not the duel.",0,73,"《复仇者联盟2：奥创纪元》(2015)","Avengers: Age of Ultron (2015)"],
+  [19,"幻视","Vision","hero",2,"虚化加密度控制理论顶级，实战记录撑不起理论。","Phasing plus density control is elite on paper; his record doesn't match.",0,72,"《复仇者联盟2：奥创纪元》(2015)","Avengers: Age of Ultron (2015)"],
+  [20,"玛勒基斯（以太）","Malekith (Aether)","villain",2,"现实宝石改写物质，终局硬刚觉醒索尔。","The Reality Stone rewrites matter; fought awakened Thor to the end.",0,71,"《雷神2：黑暗世界》(2013)","Thor: The Dark World (2013)"],
+  [21,"罗南（力量宝石）","Ronan (Power Stone)","villain",2,"宝石加持下单发输出可毁舰队；无宝石掉到凡档。","Stone-boosted shots can wreck fleets; stoneless, he drops to street tier.",0,70,"《银河护卫队》(2014)","Guardians of the Galaxy (2014)"],
+  [22,"乌木喉","Ebony Maw","villain",2,"意念移物曾生擒奇异博士；本体防御是零。","His telekinesis once captured Doctor Strange; his own body has zero defense.",0,68,"《复仇者联盟3：无限战争》(2018)","Avengers: Infinity War (2018)"],
+  [23,"文武（十环）","Wenwu (Ten Rings)","villain",2,"十环原主，持环千年无敌，正面对决赢过尚气。","The original ring wielder, undefeated for a thousand years; beat Shang-Chi head-on.",0,67,"《尚气与十环传奇》(2021)","Shang-Chi (2021)"],
+  [24,"至高进化","High Evolutionary","villain",2,"重力操控无伤压制银护全员，本体弱是死穴。","Gravity control no-diffed the Guardians; his frail body is the Achilles heel.",0,66,"《银河护卫队3》(2023)","Guardians of the Galaxy Vol. 3 (2023)"],
+  [25,"康（量子战甲）","Kang (quantum suit)","villain",2,"科技碾压级输出，但目前唯一战绩是输给蚁人部队。","Overwhelming tech, but his only film record is a loss to Ant-Man's army.",0,65,"《蚁人3：量子狂潮》(2023)","Ant-Man and the Wasp: Quantumania (2023)"],
+  [26,"尚气（十环）","Shang-Chi (Ten Rings)","hero",3,"十环攻防控一体，击杀过噬魂兽级的存在。","The rings give offense, defense and control in one package.",0,62,"《尚气与十环传奇》(2021)","Shang-Chi (2021)"],
+  [27,"钢铁侠（Mark 85）","Iron Man (Mark 85)","hero",3,"装备全能；方舟能源可耗尽，持久战必衰。","All-purpose arsenal; finite reactor power means attrition always favors the enemy.",0,61,"《钢铁侠》(2008)","Iron Man (2008)"],
+  [28,"伊卡瑞斯","Ikaris","hero",3,"永恒族战力担当：镭射眼、飞行、钢铁之躯。","The Eternals' heavy hitter: eye beams, flight, steel body.",0,60,"《永恒族》(2021)","Eternals (2021)"],
+  [29,"纳摩","Namor","anti",3,"海底超人之躯加飞行，单人压制瓦坎达全军。","The Sub-Mariner: super strength and flight; soloed Wakanda's army.",0,59,"《黑豹2：瓦坎达万岁》(2022)","Black Panther: Wakanda Forever (2022)"],
+  [30,"噬魂兽","Dweller-in-Darkness","villain",3,"需要神龙与十环合力才击杀的上古魔物。","Took the Great Protector plus the Ten Rings to kill.",0,58,"《尚气与十环传奇》(2021)","Shang-Chi (2021)"],
+  [31,"女雷神","Mighty Thor","hero",3,"喵喵锤加持，癌症躯体是倒计时。","Mjolnir-empowered, but her cancer-ridden body is a countdown.",0,57,"《雷神4：爱与雷霆》(2022)","Thor: Love and Thunder (2022)"],
+  [32,"憎恶","Abomination","villain",3,"与浩克互殴不落下风，输在格斗技巧。","Traded blows with Hulk evenly; lost on technique.",0,56,"《无敌浩克》(2008)","The Incredible Hulk (2008)"],
+  [33,"石头人","The Thing","hero",3,"力量对标憎恶级，电影战绩尚少暂靠后。","Abomination-class strength; few film feats so far.",1,55,"《神奇四侠：初露锋芒》(2025)","The Fantastic Four: First Steps (2025)"],
+  [34,"宙斯","Zeus","villain",3,"神王之躯，被自己的雷霆之矛重伤才败。","A god-king's body; only fell when impaled by his own Thunderbolt.",0,54,"《雷神4：爱与雷霆》(2022)","Thor: Love and Thunder (2022)"],
+  [35,"诅咒战士库尔泽","Kurse","villain",3,"少数能在肉搏中碾压索尔的存在。","One of the few beings to physically dominate Thor.",0,53,"《雷神2：黑暗世界》(2013)","Thor: The Dark World (2013)"],
+  [36,"毁灭者装甲","The Destroyer","villain",3,"奥丁的自动兵器，只能智取不能硬打。","Odin's automaton; must be outsmarted, not outfought.",0,52,"《雷神》(2011)","Thor (2011)"],
+  [37,"黑矮星","Cull Obsidian","villain",3,"灭霸先锋力量担当，浩克级体格。","The Black Order's muscle, Hulk-sized.",0,51,"《复仇者联盟3：无限战争》(2018)","Avengers: Infinity War (2018)"],
+  [38,"亡刃将军","Corvus Glaive","villain",3,"武器可切振金，曾重创幻视。","His glaive cuts vibranium; grievously wounded Vision.",0,50,"《复仇者联盟3：无限战争》(2018)","Avengers: Infinity War (2018)"],
+  [39,"光谱（莫妮卡）","Spectrum (Monica Rambeau)","hero",4,"能量体质可穿透可吸能，物理攻击很难命中。","An energy being who can phase and absorb; physical attacks rarely connect.",0,48,"《惊奇队长》(2019)","Captain Marvel (2019)"],
+  [40,"隐形女","Invisible Woman","hero",4,"力场是概念级能力，内外皆可成形，理论上限远高于此。","Force fields are concept-level power; her ceiling is far above this rank.",1,47,"《神奇四侠：初露锋芒》(2025)","The Fantastic Four: First Steps (2025)"],
+  [41,"霹雳火","Human Torch","hero",4,"超新星火焰加顶级机动，持续输出是疑问。","Supernova flames with top mobility; sustained output is the question.",1,46,"《神奇四侠：初露锋芒》(2025)","The Fantastic Four: First Steps (2025)"],
+  [42,"蜘蛛侠","Spider-Man","hero",4,"蜘蛛感应加十吨级力量，电影实战太收着。","Spider-sense plus ten-ton strength; the films keep pulling his punches.",0,45,"《美国队长3：内战》(2016)","Captain America: Civil War (2016)"],
+  [43,"基利安（绝境病毒）","Killian (Extremis)","villain",4,"高温再生，手撕钢铁战甲；自爆体质双刃剑。","Regenerating heat that tore through Iron Man suits; the self-destruct flaw cuts both ways.",0,44,"《钢铁侠3》(2013)","Iron Man 3 (2013)"],
+  [44,"金刚狼","Wolverine","hero",4,"艾德曼骨骼加自愈：磨不死，但打不疼高阶选手。","Adamantium bones and healing: unkillable, but can't hurt the tiers above.",1,43,"《死侍与金刚狼》(2024)","Deadpool & Wolverine (2024)"],
+  [45,"死侍","Deadpool","anti",4,"不死体质保证不输，但也赢不了金刚狼。","Immortality means he can't lose — but he can't beat Wolverine either.",1,42,"《死侍与金刚狼》(2024)","Deadpool & Wolverine (2024)"],
+  [46,"暗夜比邻星","Proxima Midnight","villain",4,"灭霸先锋中实战最稳的格斗家。","The most reliable fighter of the Black Order.",0,41,"《复仇者联盟3：无限战争》(2018)","Avengers: Infinity War (2018)"],
+  [47,"巨狼芬里斯","Fenris Wolf","villain",4,"与浩克正面互咬的海拉坐骑。","Hela's mount; traded bites with Hulk.",0,40,"《雷神3：诸神黄昏》(2017)","Thor: Ragnarok (2017)"],
+  [48,"勇度","Yondu","anti",4,"哨箭理论穿甲极强，怕被先手贴身。","The yaka arrow pierces almost anything — if he isn't blitzed first.",0,39,"《银河护卫队》(2014)","Guardians of the Galaxy (2014)"],
+  [49,"王","Wong","hero",4,"传送门切手是神技，可惜战绩太少。","Portal-limb-cutting is a broken technique; his record is just thin.",0,38,"《奇异博士》(2016)","Doctor Strange (2016)"],
+  [50,"莫度","Mordo","anti",4,"与王同级的正统战斗法师。","A battle sorcerer on Wong's level.",0,37,"《奇异博士》(2016)","Doctor Strange (2016)"],
+  [51,"洛基","Loki","anti",4,"幻术加冰霜巨人体质，电影战绩撑不起名气。","Illusions plus frost-giant physiology; his film record undersells the brand.",0,36,"《雷神》(2011)","Thor (2011)"],
+  [52,"螳螂女","Mantis","hero",4,"催眠过灭霸和伊戈——摸到就赢，问题是摸不到上面的人。","She slept Thanos and Ego — one touch wins; the problem is landing it.",0,35,"《银河护卫队2》(2017)","Guardians of the Galaxy Vol. 2 (2017)"],
+  [53,"快银","Quicksilver","hero",4,"速度一流输出二流，防太低。","A-tier speed, B-tier output, F-tier durability.",0,34,"《复仇者联盟2：奥创纪元》(2015)","Avengers: Age of Ultron (2015)"],
+  [54,"黑豹（特查拉）","Black Panther (T'Challa)","hero",4,"振金战衣吸能反弹，近身顶级，输出手段单一。","Kinetic-absorbing vibranium suit; elite up close, one-dimensional offense.",0,33,"《美国队长3：内战》(2016)","Captain America: Civil War (2016)"],
+  [55,"金钱豹","Killmonger","villain",4,"同级战衣加更强的杀戮经验，输给特查拉半招。","Same suit, better killer instinct; lost to T'Challa by half a move.",0,32,"《黑豹》(2018)","Black Panther (2018)"],
+  [56,"女武神","Valkyrie","hero",4,"屠过灭霸战舰的阿斯加德精英战士。","Asgardian elite who has carved through Thanos' warships.",0,31,"《雷神3：诸神黄昏》(2017)","Thor: Ragnarok (2017)"],
+  [57,"蚁人","Ant-Man","hero",4,"巨大化力量可观，灵活性和续航差。","Giant form hits hard; mobility and stamina suffer.",0,30,"《蚁人》(2015)","Ant-Man (2015)"],
+  [58,"幽灵","Ghost","anti",4,"相位穿透理论难缠，但身体持续崩解打不了持久战。","Phasing is theoretically nasty, but her decaying body can't sustain a long fight.",0,29,"《蚁人2：黄蜂女现身》(2018)","Ant-Man and the Wasp (2018)"],
+  [59,"惊奇少女","Ms. Marvel","hero",4,"硬光构物攻防控全能，年轻缺经验。","Hard-light constructs do everything; young and inexperienced.",0,28,"《惊奇队长2》(2023)","The Marvels (2023)"],
+  [60,"美国队长","Captain America","hero",4,"人类极限加格斗天花板，举起过喵喵锤。","Peak human with the best fight IQ in the MCU — and he once lifted Mjolnir.",0,27,"《美国队长》(2011)","Captain America: The First Avenger (2011)"],
+  [61,"美国密探","U.S. Agent","anti",4,"超级士兵血清，盾牌技巧逊于史蒂夫。","Super-soldier serum, shield craft a notch below Steve.",1,26,"《雷霆特攻队*》(2025)","Thunderbolts* (2025)"],
+  [62,"战争机器","War Machine","hero",4,"火力全开可上探半档，破不了中阶以上的防。","Full firepower buys him half a tier; he can't crack mid-tier defenses.",0,25,"《钢铁侠》(2008)","Iron Man (2008)"],
+  [63,"黄蜂女","Wasp","hero",4,"缩小、飞行、生物刺针，灵活但输出不足。","Shrink, fly, sting — agile but light on damage.",0,24,"《蚁人》(2015)","Ant-Man (2015)"],
+  [64,"德拉克斯","Drax","hero",4,"皮糙肉厚，缺乏破防手段。","Extremely durable, lacks ways to hurt tougher foes.",0,23,"《银河护卫队》(2014)","Guardians of the Galaxy (2014)"],
+  [65,"格鲁特","Groot","hero",4,"再生加力量，成年形态更强半档。","Regeneration plus strength; adult form is half a tier up.",0,22,"《银河护卫队》(2014)","Guardians of the Galaxy (2014)"],
+  [66,"冬兵","Winter Soldier","hero",4,"改造人加顶级特工，美队同级但无锤。","Enhanced super-spy; Cap-tier without the hammer.",0,21,"《美国队长》(2011)","Captain America: The First Avenger (2011)"],
+  [67,"卡魔拉","Gamora","hero",4,"「银河系最危险的女人」，格斗顶级装备普通。","'Deadliest woman in the galaxy' — elite combat, ordinary gear.",0,20,"《银河护卫队》(2014)","Guardians of the Galaxy (2014)"],
+  [68,"星云","Nebula","hero",4,"半机械躯体，卡魔拉同级略逊。","Cybernetic body; half a notch below Gamora.",0,19,"《银河护卫队》(2014)","Guardians of the Galaxy (2014)"],
+  [69,"猎鹰","Falcon","hero",4,"制空加振金翼，对下压制力不错，上限清晰。","Air superiority with vibranium wings; a clear ceiling.",0,18,"《美国队长2：冬日战士》(2014)","Captain America: The Winter Soldier (2014)"],
+  [70,"神奇先生","Mr. Fantastic","hero",4,"智慧第一档，但 1v1 死斗的物理输出在中阶垫底。","The best mind on the list, but the lowest damage output of the tier.",1,17,"《神奇四侠：初露锋芒》(2025)","The Fantastic Four: First Steps (2025)"],
+  [71,"红骷髅","Red Skull","villain",4,"超级士兵变异体，身体素质与美队同级。","A super-soldier variant, physically Cap's equal.",0,16,"《美国队长》(2011)","Captain America: The First Avenger (2011)"],
+  [72,"模仿大师","Taskmaster","anti",4,"复制一切格斗动作，但复制不了超能力。","Copies any fighting style; can't copy superpowers.",0,15,"《黑寡妇》(2021)","Black Widow (2021)"],
+  [73,"夜魔侠","Daredevil","hero",4,"感官强化的人类格斗巅峰。","Peak human martial arts with radar senses.",0,14,"《蜘蛛侠：英雄无归》(2021)","Spider-Man: No Way Home (2021)"],
+  [74,"交叉骨","Crossbones","villain",4,"和美队打过两个回合的顶级雇佣兵。","A mercenary who went two rounds with Cap.",0,13,"《美国队长2：冬日战士》(2014)","Captain America: The Winter Soldier (2014)"],
+  [75,"红色守卫者","Red Guardian","hero",4,"苏联超级士兵，多年荒废状态下滑。","The Soviet super-soldier, long past his prime.",0,12,"《黑寡妇》(2021)","Black Widow (2021)"],
+  [76,"姆巴库","M'Baku","hero",4,"人类蛮力巅峰，曾叫板黑豹。","Peak human brute strength; once challenged Black Panther.",0,11,"《黑豹》(2018)","Black Panther (2018)"],
+  [77,"奥克耶","Okoye","hero",4,"朵拉护卫队长，振金矛下同阶无敌。","Dora Milaje leader; untouchable within her tier.",0,10,"《黑豹》(2018)","Black Panther (2018)"],
+  [78,"秃鹫","Vulture","villain",5,"外星科技翼装，装备即全部。","Alien-tech flight suit — the gear is everything.",0,9,"《蜘蛛侠：英雄归来》(2017)","Spider-Man: Homecoming (2017)"],
+  [79,"神秘客","Mysterio","villain",5,"幻术能骗全世界，真身一颗子弹就解决。","Illusions fooled the world; one bullet ends the real him.",0,8,"《蜘蛛侠：英雄远征》(2019)","Spider-Man: Far From Home (2019)"],
+  [80,"鞭索","Whiplash","villain",5,"电鞭对钢铁战甲特化，泛用性差。","Arc whips specialized against Iron Man armor; poor versatility.",0,7,"《钢铁侠2》(2010)","Iron Man 2 (2010)"],
+  [81,"小辣椒（救援战甲）","Pepper Potts (Rescue)","hero",5,"战甲有 Mark 49 水准，本人不是战士。","The suit is Mark-49 class; the wearer isn't a fighter.",0,6,"《钢铁侠》(2008)","Iron Man (2008)"],
+  [82,"火箭","Rocket","hero",5,"火力全开可掀翻半个中阶名单，本体是浣熊。","Fully armed he beats half the mid tier; the body is a raccoon.",0,5,"《银河护卫队》(2014)","Guardians of the Galaxy (2014)"],
+  [83,"星爵","Star-Lord","hero",5,"失去天神血统后，就是装备精良的普通人。","Without celestial power, he's a well-equipped ordinary man.",0,4,"《银河护卫队》(2014)","Guardians of the Galaxy (2014)"],
+  [84,"黑寡妇","Black Widow","hero",5,"人类格斗与特工技能的巅峰。","The peak of human combat and espionage.",0,3,"《钢铁侠2》(2010)","Iron Man 2 (2010)"],
+  [85,"叶莲娜","Yelena","hero",5,"寡姐同门同水准。","Same Red Room training, same level as her sister.",1,3,"《黑寡妇》(2021)","Black Widow (2021)"],
+  [86,"鹰眼","Hawkeye","hero",5,"与寡姐同级，弓是有形的上限。","Widow's equal; the bow is a tangible ceiling.",0,3,"《雷神》(2011)","Thor (2011)"],
+  [87,"首脑（斯特恩斯）","The Leader (Samuel Sterns)","villain",5,"智力天花板，肉体是负数。","A top-tier intellect in a body worth negative points.",1,2,"《无敌浩克》(2008)","The Incredible Hulk (2008)"],
+  [88,"响尾蛇","Sidewinder","villain",5,"佣兵头子，凡人之躯。","A mercenary boss with an ordinary body.",1,2,"《美国队长4：美丽新世界》(2025)","Captain America: Brave New World (2025)"],
+  [89,"泽莫","Zemo","villain",5,"战力垫底，战绩是拆散复仇者联盟。","Dead last in power; his feat is breaking the Avengers.",0,1,"《美国队长3：内战》(2016)","Captain America: Civil War (2016)"],
+];
+
+let lang = localStorage.getItem("mcu-lang") || "zh";
+let faction = "all";
+const $ = id => document.getElementById(id);
+const q = $("q");
+
+function t(){ return STR[lang]; }
+
+function badges(d){
+  let s = `<span class="pill ${d[3]}">${t().factions[d[3]]}</span>`;
+  if (d[7]) s += `<span class="pill new">NEW</span>`;
+  return s;
+}
+function barRow(d){
+  const name = lang === "zh" ? d[1] : d[2];
+  const note = lang === "zh" ? d[5] : d[6];
+  const debut = lang === "zh" ? d[9] : d[10];
+  return `<article class="bar-item" data-name="${name}" data-search="${(d[1]+" "+d[2]+" "+d[5]+" "+d[6]+" "+d[9]+" "+d[10]).toLowerCase()}" data-f="${d[3]}">
+    <span class="rank">#${d[0]}</span>
+    <div class="body">
+      <div class="name-line">
+        <span class="name">${name}</span>
+        <span class="badges">${badges(d)}</span>
+        <span class="debut">${t().debut} · ${debut}</span>
+        <span class="val">${d[8]}<small>${t().power}</small></span>
+      </div>
+      <div class="bar-track" role="img" aria-label="${name} ${d[8]}">
+        <div class="bar-fill" style="width:${d[8]}%"></div>
+      </div>
+      <p class="note">${note}</p>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const s = t();
+  document.title = s.docTitle;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  $("uiTitle").textContent = s.title;
+  $("uiSub").textContent = s.sub;
+  $("uiRules").innerHTML = s.rules.map(r => `<span class="rule"><b>${r[0]}</b>&ensp;${r[1]}</span>`).join("");
+  q.placeholder = s.search;
+  q.setAttribute("aria-label", s.search);
+  $("empty").textContent = s.empty;
+  $("langBtn").textContent = s.langBtn;
+
+  const counts = { hero:0, villain:0, anti:0 };
+  DATA.forEach(d => counts[d[3]]++);
+  $("stats").innerHTML = [DATA.length, counts.hero, counts.villain, counts.anti]
+    .map((n,i) => `<div class="stat"><div class="num">${n}</div><div class="lbl">${s.statLabels[i]}</div></div>`).join("");
+
+  $("filters").innerHTML = s.filters.map(([f,l]) =>
+    `<button class="fbtn ${faction===f?"on":""}" data-f="${f}" type="button">${l}</button>`).join("");
+
+  $("tiernav").innerHTML = TIERS.map((tr,i) =>
+    `<a class="tchip" style="--chip:${tr.chip}" href="#tier-${tr.id}" data-tier="${tr.id}">${s.tiers[i][0]}</a>`).join("");
+
+  $("main").innerHTML = TIERS.map((tr,i) => {
+    const items = DATA.filter(d => d[4] === i);
+    return `<section class="tier" id="tier-${tr.id}" style="--tier:${tr.color}">
+      <div class="tier-head">
+        <h2>${s.tiers[i][0]}</h2>
+        <span class="range">#${items[0][0]} – #${items[items.length-1][0]} · ${items.length}${s.people ? " " + s.people : ""}</span>
+        <p class="desc">${s.tiers[i][1]}</p>
+      </div>
+      <div class="bars">${items.map(barRow).join("")}</div>
+    </section>`;
+  }).join("");
+
+  $("debatesTitle").textContent = s.debatesTitle;
+  $("debatesList").innerHTML = s.debates.map(d => `<li>${d}</li>`).join("");
+  $("fineprint").textContent = s.fineprint;
+
+  applyFilter();
+  observeTiers();
+}
+
+function applyFilter(){
+  const kw = q.value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll("[data-name]").forEach(el => {
+    const hitF = faction === "all" || el.dataset.f === faction;
+    const hitK = !kw || el.dataset.search.includes(kw);
+    const show = hitF && hitK;
+    el.style.display = show ? "" : "none";
+    if (show) visible++;
+  });
+  document.querySelectorAll(".tier").forEach(sec => {
+    const any = [...sec.querySelectorAll("[data-name]")].some(el => el.style.display !== "none");
+    sec.style.display = any ? "" : "none";
+  });
+  $("empty").classList.toggle("show", visible === 0);
+}
+q.addEventListener("input", applyFilter);
+$("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".fbtn");
+  if (!btn) return;
+  faction = btn.dataset.f;
+  document.querySelectorAll("#filters .fbtn").forEach(b => b.classList.toggle("on", b === btn));
+  applyFilter();
+});
+$("langBtn").addEventListener("click", () => {
+  lang = lang === "zh" ? "en" : "zh";
+  localStorage.setItem("mcu-lang", lang);
+  render();
+});
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      const id = en.target.id.replace("tier-", "");
+      document.querySelectorAll(".tchip").forEach(c => c.classList.toggle("active", c.dataset.tier === id));
+    }
+  });
+}, { rootMargin:"-30% 0px -60% 0px" });
+function observeTiers(){
+  spy.disconnect();
+  document.querySelectorAll(".tier").forEach(s => spy.observe(s));
+}
+
+const toTop = $("toTop");
+addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 600), { passive:true });
+toTop.addEventListener("click", () => scrollTo({ top:0, behavior:"smooth" }));
+
+render();
+</script>
+</body>
+</html>
